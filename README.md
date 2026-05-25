@@ -1,3 +1,9 @@
+# Fatigue Detection System
+
+The purpose of this program is used to detect fatigue in real life, which can be used for different situations. For example, when driving or studying. The program will sound an alarm when the user is detected to be sleepy or asleep.
+
+---
+
 ## Dataset
 
 The model used in this project is trained on the **MRL Eye Dataset**, sourced from Kaggle. 
@@ -7,22 +13,19 @@ The dataset contains thousands of images of human eyes under various lighting co
 
 ---
 
-# Fatigue Detection System
+## How to Run
 
-The purpose of this program is used to detect fatigue in real life, which can be used for different situations. For example, when driving or studying. The program will sound an alarm when the user is detected to be sleepy or asleep.
-
----
-
-# How to Run
-
-## 1. Prerequisites
+### 1. Prerequisites
 Make sure you have Python installed, along with the following required libraries:
 ```bash
 pip install tensorflow keras opencv-python numpy matplotlib
 ```
 
+
+### 2. Project Structure
 Ensure your project directory looks like this:
 
+```text
 Fatigue-driving-detection-system/
 │
 ├── data/                  # Dataset folder (Must contain 'train', 'val', 'test')
@@ -37,3 +40,4 @@ Fatigue-driving-detection-system/
 ├── main.py                # The main entry point (CLI Menu)
 ├── camera.py              # Camera detection and logic module
 └── train_model.py         # Neural network training module
+```
