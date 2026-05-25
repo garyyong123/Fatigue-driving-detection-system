@@ -12,7 +12,7 @@ def start_train_process():
     EPOCHS = 10
 
     if not os.path.exists(DATASET_PATH):
-        print("❌ FILE DOESN'T EXIST")
+        print("FILE DOESN'T EXIST")
         return
 
     train_datagen = tf.keras.preprocessing.image.ImageDataGenerator(
@@ -56,12 +56,12 @@ def start_train_process():
         shuffle=False
     )
 
-    print(f"\n✅ TRAIN DATASET: {train_data.samples} PICTURE")
-    print(f"✅ VAL DATASET: {val_data.samples} PICTURE")
-    print(f"✅ TEST DATASET: {test_data.samples} PICTURE")
-    print(f"✅ CLASS: {train_data.class_indices}")
+    print(f"\nTRAIN DATASET: {train_data.samples} PICTURE")
+    print(f"VAL DATASET: {val_data.samples} PICTURE")
+    print(f"TEST DATASET: {test_data.samples} PICTURE")
+    print(f"CLASS: {train_data.class_indices}")
 
-    print("\n⚙️  BUILDING MODEL")
+    print("\nBUILDING MODEL")
 
     model = keras.Sequential([
         keras.Input(shape=(24, 24, 1)),
@@ -93,7 +93,7 @@ def start_train_process():
         metrics=['accuracy']
     )
 
-    print("\n🚀 START TRAINING...")
+    print("\nSTART TRAINING...")
 
     history = model.fit(
         train_data,
@@ -102,14 +102,14 @@ def start_train_process():
         callbacks=[early_stop]
     )
 
-    print("\n📊 TESTING MODEL...")
+    print("\nTESTING MODEL...")
     test_loss, test_acc = model.evaluate(test_data)
-    print(f"\n✅ TEST ACCURACY: {test_acc:.4f}")
-    print(f"✅ TEST LOST: {test_loss:.4f}")
+    print(f"\nTEST ACCURACY: {test_acc:.4f}")
+    print(f"TEST LOST: {test_loss:.4f}")
 
     os.makedirs('model', exist_ok=True) 
     model.save(MODEL_SAVE_PATH)
-    print(f"\n💾 MODEL SAVED TO {MODEL_SAVE_PATH}")
+    print(f"\nMODEL SAVED TO {MODEL_SAVE_PATH}")
 
     plt.figure(figsize=(12, 4))
     
@@ -133,7 +133,7 @@ def start_train_process():
     
     plt.tight_layout()
     plt.savefig('model/training_history.png')    
-    print("📈 plot of traning saved to: model/training_history.png")
+    print("plot of traning saved to: model/training_history.png")
  
 
 if __name__ == '__main__':
