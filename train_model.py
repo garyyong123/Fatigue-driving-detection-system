@@ -65,12 +65,14 @@ def start_train_process():
 
     model = keras.Sequential([
         keras.Input(shape=(24, 24, 1)),
-        keras.layers.Conv2D(32, (3,3), activation='relu'),
+        keras.layers.Conv2D(32, (3,3), activation='relu', kernel_initializer='he_normal'),
+        keras.layers.BatchNormalization(),
         keras.layers.MaxPooling2D(2, 2),
     
-        keras.layers.Conv2D(64, (3, 3), activation='relu'),
+        keras.layers.Conv2D(64, (3, 3), activation='relu', kernel_initializer='he_normal'),
+        keras.layers.BatchNormalization(),
         keras.layers.MaxPooling2D(2, 2),
-    
+
         keras.layers.Flatten(),
     
         keras.layers.Dense(128, activation='relu'),
@@ -83,8 +85,16 @@ def start_train_process():
 
     early_stop = keras.callbacks.EarlyStopping(
         monitor='val_accuracy',     
-        patience=3,                 
+        patience=4,                 
         restore_best_weights=True   
+    )
+
+    reduce_lrate = keras.callbacks.ReduceLROnPlateau(
+        monitor='val_loss', 
+        factor=0.5, 
+        patience=2, 
+        min_lr=0.00001,
+        verbose=1
     )
 
     model.compile(
@@ -99,7 +109,7 @@ def start_train_process():
         train_data,
         validation_data=val_data,
         epochs=EPOCHS,
-        callbacks=[early_stop]
+        callbacks=[early_stop, reduce_lrate]
     )
 
     print("\nTESTING MODEL...")
