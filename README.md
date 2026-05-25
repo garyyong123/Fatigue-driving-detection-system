@@ -16,7 +16,7 @@ The dataset contains thousands of images of human eyes under various lighting co
 ## How to Run
 
 ### 1. Prerequisites
-Make sure you have Python installed, along with the following required libraries:
+Make sure you have **Python 3.11 or 3.12** installed, along with the following required libraries:
 ```bash
 pip install tensorflow keras opencv-python numpy matplotlib
 ```
