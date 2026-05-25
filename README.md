@@ -13,9 +13,9 @@ The purpose of this program is used to detect fatigue in real life, which can be
 
 ---
 
-##  How to Run
+# How to Run
 
-### 1. Prerequisites
+## 1. Prerequisites
 Make sure you have Python installed, along with the following required libraries:
 ```bash
 pip install tensorflow keras opencv-python numpy matplotlib
