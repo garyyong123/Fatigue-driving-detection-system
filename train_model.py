@@ -15,11 +15,18 @@ def start_train_process():
         print("❌ FILE DOESN'T EXIST")
         return
 
-    datagen = tf.keras.preprocessing.image.ImageDataGenerator(
+    train_datagen = tf.keras.preprocessing.image.ImageDataGenerator(
+        rescale=1./255,
+        rotation_range=20,
+        zoom_range=0.2,
+        brightness_range=[0.8,1.2]
+    )
+    
+    test_datagen = tf.keras.preprocessing.image.ImageDataGenerator(
         rescale=1./255
     )
-
-    train_data = datagen.flow_from_directory(
+    
+    train_data = train_datagen.flow_from_directory(
         os.path.join(DATASET_PATH, 'train'),   
         target_size=IMG_SIZE,                 
         color_mode='grayscale',               
@@ -29,7 +36,7 @@ def start_train_process():
         shuffle=True,                         
     )
 
-    val_data = datagen.flow_from_directory(
+    val_data = test_datagen.flow_from_directory(
         os.path.join(DATASET_PATH, 'val'),
         target_size=IMG_SIZE,
         color_mode='grayscale',
@@ -39,7 +46,7 @@ def start_train_process():
         shuffle=False
     )
     
-    test_data = datagen.flow_from_directory(
+    test_data = test_datagen.flow_from_directory(
         os.path.join(DATASET_PATH, 'test'),
         target_size=IMG_SIZE,
         color_mode='grayscale',
@@ -51,7 +58,7 @@ def start_train_process():
 
     print(f"\n✅ TRAIN DATASET: {train_data.samples} PICTURE")
     print(f"✅ VAL DATASET: {val_data.samples} PICTURE")
-    print(f"✅ TRAIN DATASET: {test_data.samples} PICTURE")
+    print(f"✅ TEST DATASET: {test_data.samples} PICTURE")
     print(f"✅ CLASS: {train_data.class_indices}")
 
     print("\n⚙️  BUILDING MODEL")
