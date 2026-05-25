@@ -8,7 +8,7 @@ The purpose of this program is used to detect fatigue in real life, which can be
 
 The model in this project is trained from scratch using the **MRL Eye Dataset**, sourced from Kaggle. 
 
-* **Dataset Link:** [MRL Eye Dataset on Kaggle](https://www.kaggle.com/datasets/akashshingha850/mrl-eye-dataset/data)
+* **Dataset Link:** [MRL Eye Dataset](https://www.kaggle.com/datasets/akashshingha850/mrl-eye-dataset/data)
 
 The dataset contains thousands of images of human eyes under various lighting conditions, categorized into `awake` and `sleepy` (closed) states.
 
