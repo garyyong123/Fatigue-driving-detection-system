@@ -13,7 +13,7 @@ def check_model_exists():
 
 def print_banner():
     print("=" * 50)
-    print("   Fatigue Driving Detection System")
+    print("   Fatigue Detection System")
     print("=" * 50)
 
 def print_menu():
@@ -24,7 +24,7 @@ def print_menu():
     print("-" * 30)
 
 def start_detection(model_path):
-    print("\n🚀 Start camera detection...")
+    print("\nStart camera detection...")
     print("Press q to close detection")
  
     camera.MODEL_PATH = model_path 
@@ -33,7 +33,7 @@ def start_detection(model_path):
 def start_training():
     
     if not os.path.exists('data'):
-        print("\n❌ Can't found the file")
+        print("\nCan't found the file")
         print("make sure the dataset path is correct: ")
         print("  data/train/awake/")
         print("  data/train/sleepy/")
@@ -49,9 +49,9 @@ def main():
     model_path = check_model_exists()
  
     if model_path:
-        print(f"\n✅ found model: {model_path}")
+        print(f"\nfound model: {model_path}")
     else:
-        print("\n⚠️  can't found model!")
+        print("\ncan't found model!")
         print("please select 2 to train model first")
  
     while True:
@@ -61,7 +61,7 @@ def main():
  
         if choice == '1':
             if not model_path:
-                print("\n❌ No model found. Please train the model first! (Option 2)）")
+                print("\nNo model found. Please train the model first! (Option 2)）")
             else:
                 start_detection(model_path)
  
@@ -71,16 +71,16 @@ def main():
                 start_training()
                 model_path = check_model_exists()
                 if model_path:
-                    print(f"\n✅ Model training complete: {model_path}")
+                    print(f"\nModel training complete: {model_path}")
             else:
                 print("training cancelled")
  
         elif choice == '3':
-            print("\n👋 Bye!")
+            print("\nBye!")
             sys.exit(0)
  
         else:
-            print("\n❌ Invalid option. Please enter 1, 2, or 3.")
+            print("\nInvalid option. Please enter 1, 2, or 3.")
 
 if __name__ == '__main__':
     main()
