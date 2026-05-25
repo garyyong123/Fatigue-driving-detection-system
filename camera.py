@@ -39,18 +39,18 @@ def start_camera_detection():
     if model is None:
         print(f"⚙️  LOADING MODEL FROM: {MODEL_PATH} ...")
         if not os.path.exists(MODEL_PATH):
-            print(f"❌ MODEL FILE NOT FOUND AT {MODEL_PATH}")
+            print(f"MODEL FILE NOT FOUND AT {MODEL_PATH}")
             return
         model = keras.models.load_model(MODEL_PATH)
-        print("✅ MODEL LOADED SUCCESSFULLY")
+        print("MODEL LOADED SUCCESSFULLY")
 
     cap = cv2.VideoCapture(0) 
  
     if not cap.isOpened():
-        print("❌ CAN'T OPEN CAMERA！")
+        print("CAN'T OPEN CAMERA！")
         return
  
-    print("✅ CAMERA OPENED！")
+    print("CAMERA OPENED！")
     print("PRESS Q TO EXITS")
  
     closed_count = 0        
@@ -62,7 +62,7 @@ def start_camera_detection():
         ret, frame = cap.read()  
  
         if not ret:
-            print("❌ CAN'T READ CAMERA")
+            print("CAN'T READ CAMERA")
             break
  
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
@@ -176,7 +176,7 @@ def start_camera_detection():
    
     cap.release()
     cv2.destroyAllWindows()
-    print("✅ CAMERA CLOSED")
+    print("CAMERA CLOSED")
     
 if __name__ == '__main__':
     start_camera_detection()
