@@ -37,7 +37,7 @@ def start_camera_detection():
     global model, MODEL_PATH
     
     if model is None:
-        print(f"⚙️  LOADING MODEL FROM: {MODEL_PATH} ...")
+        print(f"LOADING MODEL FROM: {MODEL_PATH} ...")
         if not os.path.exists(MODEL_PATH):
             print(f"MODEL FILE NOT FOUND AT {MODEL_PATH}")
             return
@@ -66,56 +66,63 @@ def start_camera_detection():
             break
  
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+
+        clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8,8))
+        gray = clahe.apply(gray)
  
         faces = face_cascade.detectMultiScale(
             gray,
-            scaleFactor=1.3,    
-            minNeighbors=5    
+            scaleFactor=1.1,    
+            minNeighbors=3,
+            minSize=(100, 100)
         )
 
-        eye_status = 'awake'   
- 
-        for (x, y, w, h) in faces:
- 
-            cv2.rectangle(frame, (x, y), (x+w, y+h), (255, 0, 0), 2)
- 
-            roi_gray  = gray[y:y+h//2, x:x+w]
-            roi_color = frame[y:y+h//2, x:x+w]
- 
-            eyes = eye_cascade.detectMultiScale(
-                roi_gray,
-                scaleFactor=1.1,
-                minNeighbors=5
-            )
- 
-            if len(eyes) > 0:
-                sleepy_eyes = 0 
-     
-                for (ex, ey, ew, eh) in eyes:
-     
-                    cv2.rectangle(roi_color, (ex, ey), (ex+ew, ey+eh), (0, 255, 0), 2)
-     
-                    eye_img = roi_gray[ey:ey+eh, ex:ex+ew]
-     
-                    status, confidence = predict_eye(eye_img)
-     
-                    label = f"{status} {confidence:.0%}"
-                    cv2.putText(roi_color, label,
-                               (ex, ey - 5),
-                               cv2.FONT_HERSHEY_SIMPLEX,
-                               0.5, (0, 255, 0), 1)
-     
-                    if status == 'sleepy':
-                        sleepy_eyes += 1
-     
-                if sleepy_eyes > 0:
-                    eye_status = 'sleepy'
-            
-            else:
-                eye_status = 'sleepy'
- 
+        eye_status = 'awake'  
+
+        if len(faces) == 0:
+            eye_status = 'missing' 
+
+        else:
+            for (x, y, w, h) in faces:
     
-        if eye_status == 'sleepy':
+                cv2.rectangle(frame, (x, y), (x+w, y+h), (255, 0, 0), 2)
+    
+                roi_gray  = gray[y:y+h//2, x:x+w]
+                roi_color = frame[y:y+h//2, x:x+w]
+    
+                eyes = eye_cascade.detectMultiScale(
+                    roi_gray,
+                    scaleFactor=1.5,
+                    minNeighbors=2
+                )
+    
+                if len(eyes) > 0:
+                    sleepy_eyes = 0 
+        
+                    for (ex, ey, ew, eh) in eyes:
+        
+                        cv2.rectangle(roi_color, (ex, ey), (ex+ew, ey+eh), (0, 255, 0), 2)
+        
+                        eye_img = roi_gray[ey:ey+eh, ex:ex+ew]
+        
+                        status, confidence = predict_eye(eye_img)
+        
+                        label = f"{status} {confidence:.0%}"
+                        cv2.putText(roi_color, label,
+                                (ex, ey - 5),
+                                cv2.FONT_HERSHEY_SIMPLEX,
+                                0.5, (0, 255, 0), 1)
+        
+                        if status == 'sleepy':
+                            sleepy_eyes += 1
+        
+                    if sleepy_eyes > 0:
+                        eye_status = 'sleepy'
+                
+                else:
+                    eye_status = 'sleepy'
+    
+        if eye_status == 'sleepy'or eye_status == 'missing':
             closed_count += 1
         else:
             if not alert_active or (time.time() - alert_start_time > ALERT_DURATION):
@@ -143,10 +150,10 @@ def start_camera_detection():
                     cv2.FONT_HERSHEY_SIMPLEX,
                     0.7, status_color, 2)
     
-            cv2.putText(frame, f'CLOSED EYES FRAME: {closed_count}/{CLOSED_LIMIT}',
-                    (10, 60),
-                    cv2.FONT_HERSHEY_SIMPLEX,
-                    0.7, (255, 255, 255), 2)
+        cv2.putText(frame, f'DANGER FRAMES: {closed_count}/{CLOSED_LIMIT}',
+                (10, 60),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.7, (255, 255, 255), 2)
  
         if alert_active:
 
