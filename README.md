@@ -1,6 +1,6 @@
 # Fatigue Detection System
 
-The purpose of this program is used to detect fatigue in real life, which can be used for different situations. For example, when driving or studying. The program will sound an alarm when the user is detected to be sleepy or asleep.
+This program is designed to detect fatigue in real life, which can be used for different situations. For example, when driving or studying. The program will sound an alarm when the user is detected to be sleepy or asleep.
 
 
 
@@ -38,7 +38,7 @@ between accuracy and efficiency.
 - **Model 1**: Too lightweight, underfitting
 - **Model 3**: More parameters did **not** improve accuracy (98.29% < 98.37%)
 - **Model 4**: Triple convolution made the feature map too small (1×1 after pooling), losing critical spatial information
-- **Model 5 vs Model 6**: Both share the same architecture (150,658 params). The 0.22% accuracy difference (98.34% vs 98.56%) is within normal random variation since no random seed was set — ReduceLROnPlateau was never actually triggered during training (learning rate remained at 0.001 throughout). The two models are essentially equivalent.
+- **Model 5 vs Model 6**: Same architecture and same number of parameters. The small difference in accuracy (0.22%) is likely just random variation since we did not fix a random seed. ReduceLROnPlateau was never triggered during training, so both models behaved the same way.
 - **Model 6**: Selected as final model due to marginally better metrics, and ReduceLROnPlateau provides a safety net if training runs longer
 
 
@@ -62,7 +62,12 @@ Fatigue-driving-detection-system/
 │   ├── train/
 │   │   ├── awake/
 │   │   └── sleepy/
-│   └── ...
+│   ├── val/
+│   │   ├── awake/
+│   │   └── sleepy/
+│   └── test/
+│       ├── awake/
+│       └── sleepy/
 │
 ├── model/                 # Where the trained model is saved
 │   └── eye_model.keras    
