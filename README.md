@@ -35,10 +35,11 @@ between accuracy and efficiency.
 - **Reason**: Highest accuracy and lowest loss among all models. BatchNormalization stabilizes training and ReduceLROnPlateau fine-tunes the learning rate automatically.
 
 ### Key Findings
-- Model 1: Too lightweight, underfitting
-- Model 3: More parameters did **not** improve accuracy (98.29% < 98.37%)
-- Model 4: Triple convolution made the feature map too small (1×1 after pooling)
-- Model 6: BatchNorm + ReduceLR gave the best generalization
+- **Model 1**: Too lightweight, underfitting
+- **Model 3**: More parameters did **not** improve accuracy (98.29% < 98.37%)
+- **Model 4**: Triple convolution made the feature map too small (1×1 after pooling), losing critical spatial information
+- **Model 5 vs Model 6**: Both share the same architecture (150,658 params). The 0.22% accuracy difference (98.34% vs 98.56%) is within normal random variation since no random seed was set — ReduceLROnPlateau was never actually triggered during training (learning rate remained at 0.001 throughout). The two models are essentially equivalent.
+- **Model 6**: Selected as final model due to marginally better metrics, and ReduceLROnPlateau provides a safety net if training runs longer
 
 ---
 
