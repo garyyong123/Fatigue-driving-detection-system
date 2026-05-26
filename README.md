@@ -2,7 +2,7 @@
 
 The purpose of this program is used to detect fatigue in real life, which can be used for different situations. For example, when driving or studying. The program will sound an alarm when the user is detected to be sleepy or asleep.
 
----
+
 
 ## Dataset
 
@@ -12,7 +12,7 @@ The model in this project is trained from scratch using the **MRL Eye Dataset**,
 
 The dataset contains thousands of images of human eyes under various lighting conditions, categorized into `awake` and `sleepy` (closed) states.
 
----
+
 
 ## Model Experiments
 
@@ -41,7 +41,7 @@ between accuracy and efficiency.
 - **Model 5 vs Model 6**: Both share the same architecture (150,658 params). The 0.22% accuracy difference (98.34% vs 98.56%) is within normal random variation since no random seed was set — ReduceLROnPlateau was never actually triggered during training (learning rate remained at 0.001 throughout). The two models are essentially equivalent.
 - **Model 6**: Selected as final model due to marginally better metrics, and ReduceLROnPlateau provides a safety net if training runs longer
 
----
+
 
 ## How to Run
 
