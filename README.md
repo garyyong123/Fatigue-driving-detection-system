@@ -14,6 +14,34 @@ The dataset contains thousands of images of human eyes under various lighting co
 
 ---
 
+## Model Experiments
+
+We trained and compared 6 different model architectures to find the best balance 
+between accuracy and efficiency.
+
+| # | Architecture | Params | Test Acc | Test Loss | Conclusion |
+|---|-------------|--------|----------|-----------|------------|
+| Model 1 | Lightweight (16→34) | 75,108 | 97.92% | 0.0539 | ❌ Underfitting: too few filters, unable to capture enough features |
+| Model 2 | Balanced (32→64) | 150,274 | 98.37% | 0.0444 | ✅ Good balance between accuracy and efficiency |
+| Model 3 | Heavy (64→128) | 337,026 | 98.29% | 0.0471 | ❌ Overfitting: too many parameters for 24×24 images, lower accuracy than Model 2 |
+| Model 4 | Deep Triple Conv (32→64→128) | 109,442 | 98.12% | 0.0509 | ❌ Deeper ≠ Better: image too small (1×1) after 3 pooling layers |
+| Model 5 | Balanced + BatchNorm (32→64) | 150,658 | 98.34% | 0.0457 | ✅ More stable training with BatchNormalization |
+| Model 6 | Balanced + BatchNorm + ReduceLR (32→64) | 150,658 | **98.56%** | **0.0398** | 🥇 Best result: lowest loss with learning rate scheduling |
+
+### Final Model Selected: Model 6
+- **Architecture**: Conv2D(32) → BatchNorm → MaxPool → Conv2D(64) → BatchNorm → MaxPool → Dense(128) → Dense(2)
+- **Test Accuracy**: 98.56%
+- **Test Loss**: 0.0398
+- **Reason**: Highest accuracy and lowest loss among all models. BatchNormalization stabilizes training and ReduceLROnPlateau fine-tunes the learning rate automatically.
+
+### Key Findings
+- Model 1: Too lightweight, underfitting
+- Model 3: More parameters did **not** improve accuracy (98.29% < 98.37%)
+- Model 4: Triple convolution made the feature map too small (1×1 after pooling)
+- Model 6: BatchNorm + ReduceLR gave the best generalization
+
+---
+
 ## How to Run
 
 ### 1. Prerequisites
@@ -42,3 +70,15 @@ Fatigue-driving-detection-system/
 ├── camera.py              # Camera detection and logic module
 └── train_model.py         # Neural network training module
 ```
+
+### 3. How to Run
+```bash
+python main.py
+```
+
+### 4. During Detection
+- A window will open showing the webcam feed
+- **Blue box** = detected face
+- **Green box** = detected eyes
+- If drowsiness is detected for **30 consecutive frames**, an alarm will sound
+- Press **Q** to exit detection
