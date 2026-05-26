@@ -21,12 +21,12 @@ between accuracy and efficiency.
 
 | # | Architecture | Params | Test Acc | Test Loss | Conclusion |
 |---|-------------|--------|----------|-----------|------------|
-| Model 1 | Lightweight (16→34) | 75,108 | 97.92% | 0.0539 | ❌ Underfitting: too few filters, unable to capture enough features |
-| Model 2 | Balanced (32→64) | 150,274 | 98.37% | 0.0444 | ✅ Good balance between accuracy and efficiency |
-| Model 3 | Heavy (64→128) | 337,026 | 98.29% | 0.0471 | ❌ Overfitting: too many parameters for 24×24 images, lower accuracy than Model 2 |
-| Model 4 | Deep Triple Conv (32→64→128) | 109,442 | 98.12% | 0.0509 | ❌ Deeper ≠ Better: image too small (1×1) after 3 pooling layers |
-| Model 5 | Balanced + BatchNorm (32→64) | 150,658 | 98.34% | 0.0457 | ✅ More stable training with BatchNormalization |
-| Model 6 | Balanced + BatchNorm + ReduceLR (32→64) | 150,658 | **98.56%** | **0.0398** | 🥇 Best result: lowest loss with learning rate scheduling |
+| Model 1 | Lightweight (16→34) | 75,108 | 97.92% | 0.0539 | ❌ Underfitting: not enough filters to learn the features |
+| Model 2 | Balanced (32→64) | 150,274 | 98.37% | 0.0444 | ✅ Best simple model, good accuracy without extra complexity |
+| Model 3 | Heavy (64→128) | 337,026 | 98.29% | 0.0471 | ❌ Bigger is not always better, scored lower than Model 2 despite more parameters |
+| Model 4 | Triple Conv (32→64→128) | 109,442 | 98.12% | 0.0509 | ❌ Too many pooling layers, image shrinks to 1×1 and loses information |
+| Model 5 | Balanced + BatchNorm (32→64) | 150,658 | 98.34% | 0.0457 | ✅ Training became more stable after adding BatchNormalization |
+| Model 6 | Balanced + BatchNorm + ReduceLR (32→64) | 150,658 | **98.56%** | **0.0398** | 🥇 Slightly better than Model 5, selected as final model |
 
 ### Final Model Selected: Model 6
 - **Architecture**: Conv2D(32) → BatchNorm → MaxPool → Conv2D(64) → BatchNorm → MaxPool → Dense(128) → Dense(2)
