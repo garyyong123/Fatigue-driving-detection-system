@@ -74,7 +74,7 @@ def start_camera_detection():
             gray,
             scaleFactor=1.1,    
             minNeighbors=3,
-            minSize=(100, 100)
+            minSize=(80, 80)
         )
 
         eye_status = 'awake'  
@@ -92,8 +92,9 @@ def start_camera_detection():
     
                 eyes = eye_cascade.detectMultiScale(
                     roi_gray,
-                    scaleFactor=1.5,
-                    minNeighbors=2
+                    scaleFactor=1.1,
+                    minNeighbors=1,
+                    minSize=(30, 30)
                 )
     
                 if len(eyes) > 0:
