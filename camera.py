@@ -81,7 +81,7 @@ def start_camera_detection():
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
         results = face_mesh.process(rgb)
 
-        eye_status = 'awake'  
+        eye_status = 'missing' 
 
         if results.multi_face_landmarks:
             for face_landmarks in results.multi_face_landmarks:
@@ -109,21 +109,24 @@ def start_camera_detection():
                     left_status, l_conf = predict_eye(left_eye_crop)
                     right_status, r_conf = predict_eye(right_eye_crop)
                     print(f"Left: {left_status}({l_conf:.2f}) | Right: {right_status}({r_conf:.2f})")
-                    eye_status = 'sleepy' if left_status == 'sleepy' and right_status == 'sleepy' else 'awake'
+                    eye_status = 'sleepy' if left_status == 'sleepy' or right_status == 'sleepy' else 'awake'
                 else:
                     eye_status = 'missing'
     
-        if eye_status == 'sleepy'or eye_status == 'missing':
-            closed_count += 1
+        if eye_status == 'sleepy' or eye_status == 'missing':
+            closed_count = min(closed_count + 1, CLOSED_LIMIT + 15)
         else:
-            if not alert_active or (time.time() - alert_start_time > ALERT_DURATION):
-                closed_count = 0
-                alert_active = False
+            closed_count = max(0, closed_count - 2)
  
         if closed_count >= CLOSED_LIMIT:
             if not alert_active:
                 alert_start_time = time.time()
             alert_active = True 
+
+        if alert_active:
+            time_elapsed = time.time() - alert_start_time
+            if time_elapsed > ALERT_DURATION and closed_count == 0:
+                alert_active = False
  
         cv2.rectangle(frame, (0, 0), (350, 90), (0, 0, 0), -1)
 
