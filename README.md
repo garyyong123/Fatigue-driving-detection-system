@@ -46,9 +46,19 @@ between accuracy and efficiency.
 ## How to Run
 
 ### 1. Prerequisites
-Make sure you have **Python 3.11 or 3.12** installed, along with the following required libraries:
+Make sure you have **Python 3.11 or 3.12** installed, and also create a virtual environment(venv), along with the following required libraries:
+
+#### Create the virtual environment:
 ```bash
-pip install tensorflow keras opencv-python numpy matplotlib
+python -m venv fatigue_env
+```
+#### Activate the virtual environment(Windows):
+```bash
+fatigue_env\Scripts\activate
+```
+#### Install dependencies:
+```bash
+pip install mediapipe==0.10.13 opencv-python tensorflow protobuf==4.25.3
 ```
 
 
