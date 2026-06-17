@@ -10,8 +10,8 @@ def check_model_exists():
         return None
 
 def start_detection(model_path):
-    print("\nStart camera detection...")
-    print("Press q to close detection")
+    print("\nStarting camera detection...")
+    print("Press q to close detection.")
  
     camera.MODEL_PATH = model_path 
     camera.start_camera_detection()
@@ -19,13 +19,13 @@ def start_detection(model_path):
 def start_training():
     
     if not os.path.exists('data'):
-        print("\nCan't found the file")
-        print("make sure the dataset path is correct: ")
+        print("\nError: File not found.")
+        print("Make sure the dataset path is correct: ")
         print("  data/train/awake/")
         print("  data/train/sleepy/")
         return
  
-    print("\n🚀 Start Training...")
+    print("\n🚀 Starting Training...")
     train_model.start_train_process()
     
 
@@ -35,8 +35,8 @@ def main():
     if model_path:
         print(f"\nFound model: {model_path}")
     else:
-        print("\nModel not found!")
-        print("Please train the model first")
+        print("\nError: Model not found!")
+        print("Please train the model first.")
  
     while True:
         ui.GUI()
