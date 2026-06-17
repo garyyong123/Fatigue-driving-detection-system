@@ -16,7 +16,7 @@ def start_train_process():
 
     #Check whether the data folder exists or not
     if not os.path.exists(DATASET_PATH):
-        print("FILE DOESN'T EXIST")
+        print("Error: Unable to find data folder.")
         return
 
     #Data augmentation used only for training data
@@ -142,7 +142,7 @@ def start_train_process():
         metrics=['accuracy'] #Display accuracy during training and testing
     )
 
-    print("\nSTART TRAINING...")
+    print("\nSTARTING TRAINING...")
     # Execute model training
     history = model.fit(
         train_data,
@@ -186,7 +186,7 @@ def start_train_process():
     
     plt.tight_layout()
     plt.savefig('model/training_history.png')    
-    print("plot of traning saved to: model/training_history.png")
+    print("plot of training saved to: model/training_history.png")
  
 
 if __name__ == '__main__':
