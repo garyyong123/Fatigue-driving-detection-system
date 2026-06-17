@@ -52,12 +52,12 @@ def start_camera_detection():
     
     #load model
     if model is None:
-        print(f"LOADING MODEL FROM: {MODEL_PATH} ...")
+        print(f"Loading model from: {MODEL_PATH} ...")
         if not os.path.exists(MODEL_PATH):
-            print(f"MODEL FILE NOT FOUND AT {MODEL_PATH}")
+            print(f"Error: Unable to find model file at {MODEL_PATH}")
             return
         model = keras.models.load_model(MODEL_PATH)
-        print("MODEL LOADED SUCCESSFULLY")
+        print("Model loaded successfully!")
 
     #init camara
     cap = cv2.VideoCapture(0) 
@@ -70,11 +70,11 @@ def start_camera_detection():
         min_tracking_confidence=0.5) #if lest than 50% will restart detect face  
  
     if not cap.isOpened():
-        print("CAN'T OPEN CAMERA！")
+        print("Error: Unable to access the camera.")
         return
  
-    print("CAMERA OPENED！")
-    print("PRESS Q TO EXITS")
+    print("Camera is now open!")
+    print("Press q to shut off camera.")
     
     #state tracking variables
     closed_count = 0 #frame count for consecutive closed eyes or missing eyes     
@@ -88,7 +88,7 @@ def start_camera_detection():
         sucess, frame = cap.read()  
  
         if not sucess:
-            print("CAN'T READ CAMERA")
+            print("Error: Unable to read the camera.")
             break
         
         #grayscale images are used for model input, RGB images are used for Mediapipe processing.
@@ -198,14 +198,14 @@ def start_camera_detection():
         #display window
         cv2.imshow('Fatigue Detection', frame)
  
-        #press q to exits
+        #press q to exit
         if cv2.waitKey(1) & 0xFF == ord('q'):
             break
  
     #release resources and exit        
     cap.release()
     cv2.destroyAllWindows()
-    print("CAMERA CLOSED")
+    print("Camera has been shut off.")
     
 if __name__ == '__main__':
     start_camera_detection()
