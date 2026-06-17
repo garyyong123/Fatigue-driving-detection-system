@@ -57,4 +57,5 @@ class GUI:
             tkinter.messagebox.showerror("Sorry :-(","Training cancelled.")
 
     def exitProcess(self):
+        print("Thank you for using the Fatigue Detection System. Goodbye!")
         sys.exit(0)
