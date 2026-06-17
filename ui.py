@@ -12,8 +12,8 @@ class GUI:
         #top frame: title and gif
         self.tFrame = Frame(self.window)
         self.tFrame.pack()
-        #assign all 33 frames of gif "Eye.gif" to list self.frames
-        self.frames = [PhotoImage(file="Eye.gif", format="gif -index %i" %(i)) for i in range(33)]
+        #assign all 33 frames of gif "eye.gif" to list self.frames
+        self.frames = [PhotoImage(file="eye.gif", format="gif -index %i" %(i)) for i in range(33)]
         self.gifLeft = Label(self.tFrame)
         self.title = Label(self.tFrame, text="FATIGUE\nDETECTION\nSYSTEM", font = ('Hershey Simplex', 24, 'bold'))
         self.gifRight = Label(self.tFrame)
