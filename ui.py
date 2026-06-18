@@ -1,13 +1,18 @@
 import sys
 from tkinter import *
 import tkinter.messagebox
-from main import check_model_exists, start_detection, start_training
+from main import check_model_exists,  start_training
+import camera
+from PIL import Image, ImageTk
 
 class GUI:
     def __init__(self):
         #create main window
         self.window = Tk()
         self.window.title("Fatigue Detection System")
+
+        self.detector = None
+        self.is_detecting = False
         
         #top frame: title and gif
         self.tFrame = Frame(self.window)
@@ -26,9 +31,22 @@ class GUI:
         self.bFrame = Frame(self.window)
         self.bFrame.pack()
         Label(self.bFrame, text="Tip: Press Q to close detection!").pack(side=TOP)
-        Button(self.bFrame, text="Start Detection", command=lambda:self.startProcess(check_model_exists())).pack(side=LEFT)
+        self.bStart = Button(self.bFrame, text="Start Detection", command=lambda:self.startProcess(check_model_exists()))
+        self.bStart.pack(side=LEFT)
+        self.bStop = Button(self.bFrame, text="Stop Detection", command=self.stopProcess)
+        self.bStop.pack(side=LEFT)
+        self.bStop.config(state=DISABLED)
+        
         Button(self.bFrame, text="Train Model", command=self.trainProcess).pack(side=LEFT)
         Button(self.bFrame, text="Exit", command=self.exitProcess).pack(side=RIGHT)
+
+        self.cFrame = Frame(self.window)
+        self.cFrame.pack()
+        self.video_label = Label(self.cFrame)
+        self.video_label.pack()
+
+
+
         self.window.mainloop()
 
     def update(self, i):
@@ -43,8 +61,35 @@ class GUI:
     def startProcess(self, model_path):
         if not model_path:
             tkinter.messagebox.showwarning("Warning", "No model found.\nPlease train the model first!")
-        else:
-            start_detection(model_path)
+            return
+        if not self.is_detecting:
+            self.detector = camera.FatigueDetector(model_path)
+            self.is_detecting = True
+
+            self.bStart.config(state=DISABLED)
+            self.bStop.config(state=NORMAL)
+            
+            self.update_video()
+
+    def update_video(self):
+        if self.is_detecting and self.detector:
+            imgtk = self.detector.process_frame()
+            if imgtk:
+                self.video_label.imgtk = imgtk 
+                self.video_label.configure(image=imgtk)
+
+            self.window.after(15, self.update_video)
+
+    def stopProcess(self):
+        self.is_detecting = False
+        self.bStart.config(state=NORMAL)
+        self.bStop.config(state=DISABLED)
+        
+        if self.detector:
+            self.detector.release()
+            self.detector = None
+            
+        self.video_label.configure(image='')
 
     def trainProcess(self):
         confirm = tkinter.messagebox.askyesno("Hold On!","Are you sure you want to start training?\nThis will take a considerable amount of time.")
@@ -57,5 +102,5 @@ class GUI:
             tkinter.messagebox.showerror("Sorry :-(","Training cancelled.")
 
     def exitProcess(self):
-        print("Thank you for using the Fatigue Detection System. Goodbye!")
+        tkinter.messagebox.showinfo("Success","Thank you for using the Fatigue Detection System. Goodbye!")
         sys.exit(0)
