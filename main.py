@@ -9,13 +9,6 @@ def check_model_exists():
     else:
         return None
 
-def start_detection(model_path):
-    print("\nStarting camera detection...")
-    print("Press q to close detection.")
- 
-    camera.MODEL_PATH = model_path 
-    camera.start_camera_detection()
- 
 def start_training():
     
     if not os.path.exists('data'):
