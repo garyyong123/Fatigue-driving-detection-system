@@ -163,31 +163,5 @@ def start_train_process():
     print(f"\nMODEL SAVED TO {MODEL_SAVE_PATH}")
 
 
-    #Create and save a plot to visualize the change of accuracy and loss during training.
-    plt.figure(figsize=(12, 4))
-    
-
-    plt.subplot(1, 2, 1)
-    plt.plot(history.history['accuracy'], label='train_accuracy')
-    plt.plot(history.history['val_accuracy'], label='val_accuracy')
-    plt.title('change of accuracy')
-    plt.xlabel('Epoch')
-    plt.ylabel('accuracy')
-    plt.legend()
-    
-
-    plt.subplot(1, 2, 2)
-    plt.plot(history.history['loss'], label='train_loss')
-    plt.plot(history.history['val_loss'], label='val_loss')
-    plt.title('change of loss')
-    plt.xlabel('Epoch')
-    plt.ylabel('loss')
-    plt.legend()
-    
-    plt.tight_layout()
-    plt.savefig('model/training_history.png')    
-    print("plot of training saved to: model/training_history.png")
- 
-
 if __name__ == '__main__':
     start_train_process()
