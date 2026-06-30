@@ -75,6 +75,7 @@ class GUI:
         if self.is_detecting and self.detector:
             imgtk = self.detector.process_frame()
             if imgtk:
+                #from https://www.geeksforgeeks.org/python/how-to-show-webcam-in-tkinter-window-python/
                 self.video_label.imgtk = imgtk 
                 self.video_label.configure(image=imgtk)
 
