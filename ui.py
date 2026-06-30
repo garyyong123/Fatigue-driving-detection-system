@@ -30,7 +30,6 @@ class GUI:
         #bottom frame: text and buttons
         self.bFrame = Frame(self.window)
         self.bFrame.pack()
-        Label(self.bFrame, text="Tip: Press Q to close detection!").pack(side=TOP)
         self.bStart = Button(self.bFrame, text="Start Detection", command=lambda:self.startProcess(check_model_exists()))
         self.bStart.pack(side=LEFT)
         self.bStop = Button(self.bFrame, text="Stop Detection", command=self.stopProcess)
@@ -44,8 +43,6 @@ class GUI:
         self.cFrame.pack()
         self.video_label = Label(self.cFrame)
         self.video_label.pack()
-
-
 
         self.window.mainloop()
 
