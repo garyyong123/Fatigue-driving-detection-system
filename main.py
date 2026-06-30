@@ -3,12 +3,15 @@ import camera
 import train_model
 import ui
 
+
+#Load model if trained before
 def check_model_exists():
     if os.path.exists('model/eye_model.keras'):
         return 'model/eye_model.keras'
     else:
         return None
 
+#Checks if dataset exists/in the right path. If yes, then begin training
 def start_training():
     
     if not os.path.exists('data'):
@@ -21,6 +24,7 @@ def start_training():
     print("\n🚀 Starting Training...")
     train_model.start_train_process()
     
+#If the model exist, start the GUI
 def main():
     model_path = check_model_exists()
  
