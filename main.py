@@ -21,7 +21,6 @@ def start_training():
     print("\n🚀 Starting Training...")
     train_model.start_train_process()
     
-
 def main():
     model_path = check_model_exists()
  
