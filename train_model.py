@@ -19,6 +19,7 @@ def start_train_process():
         return
 
     #Data augmentation used only for training data
+    #from https://www.tensorflow.org/api_docs/python/tf/keras/preprocessing/image/ImageDataGenerator
     train_datagen = tf.keras.preprocessing.image.ImageDataGenerator(
 
         #let pixel value to 0-1 to prevent overflow
@@ -80,6 +81,7 @@ def start_train_process():
 
     #Building Convolutional Neural Network(CNN) model architecture
     #Sequential model means the layers are stacked in order, where the output of one layer is the input of the next layer
+    #from https://www.tensorflow.org/tutorials/images/cnn
     model = keras.Sequential([
 
         #The input layer defines the shape of the input data, which is 24x24 pixels with 1 color channel (grayscale)
@@ -89,6 +91,7 @@ def start_train_process():
         #if filter detects a feature, it will output a high value, otherwise low value.
         #relu converts all values below 0 to 0, and keeps all values above 0 unchanged, which helps the model learn complex patterns.
         #he_normal sets the starting weights of the filters in a way that helps the model learn faster and more effectively.
+        #from https://www.tensorflow.org/api_docs/python/tf/keras/initializers/HeNormal
         keras.layers.Conv2D(32, (3,3), activation='relu', kernel_initializer='he_normal'),
 
         #After the first layer, the output can be quite varied, and some values can be very high or very low, which can make training unstable.
@@ -143,7 +146,7 @@ def start_train_process():
 
     print("\nSTARTING TRAINING...")
     # Execute model training
-    history = model.fit(
+    model.fit(
         train_data,
         validation_data=val_data,
         epochs=EPOCHS,
